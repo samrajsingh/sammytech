@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sammytech Social Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f19;
+      --card: #121a2b;
+      --border: #22304d;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #00e5ff;
+      --accent-2: #6366f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #16223d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 24px 64px; }
+    header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 48px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.02em; }
+    .badge {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: #050814; font-weight: 900; font-size: 1.05rem;
+    }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 0.95rem; }
+    nav a:hover { color: var(--accent); }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 0 0 16px; }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 680px; margin: 0 0 28px; }
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.35); background: rgba(0, 229, 255, 0.08);
+      color: var(--accent); font-size: 0.8rem; font-weight: 600; margin-bottom: 18px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 32px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: #fff; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    footer {
+      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="badge">ST</div>
+        <span>Sammytech Social Studio</span>
+      </div>
+      <nav>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./callback.html">OAuth Callback</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div class="pill">Short-Form Video Publishing Workflow</div>
+      <h1>Create, review, and publish short-form tech &amp; AI videos with creator control.</h1>
+      <p>
+        Sammytech Social Studio is a creator publishing application designed to generate daily vertical
+        videos on AI, technology, motivation, and policy topics, preview them in one dashboard, and
+        publish directly to connected TikTok, Instagram, Facebook, and YouTube accounts with explicit
+        creator authorization.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>TikTok Login Kit</h3>
+          <p>Authenticates the creator via TikTok OAuth 2.0 to display the connected creator username and avatar before publishing.</p>
+        </div>
+        <div class="card">
+          <h3>Content Posting API Controls</h3>
+          <p>Provides full creator review controls including privacy level selector, caption editing, Allow Comment / Duet / Stitch toggles, and Music Usage Confirmation.</p>
+        </div>
+        <div class="card">
+          <h3>Multi-Platform Workflow</h3>
+          <p>Supports vertical 9:16 video previews, branded cover thumbnails, analytics tracking, and transparent status confirmation after each publish action.</p>
+        </div>
+        <div class="card">
+          <h3>Privacy-First Design</h3>
+          <p>OAuth credentials are stored securely and used solely to publish authorized content on behalf of the connected account owner.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Sammytech &middot; Contact: <a href="mailto:sammytech488@gmail.com">sammytech488@gmail.com</a></span>
+      <span><a href="./terms.html">Terms</a> &middot; <a href="./privacy.html">Privacy</a></span>
+    </footer>
+  </div>
+</body>
+</html>

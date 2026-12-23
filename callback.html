@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OAuth Callback — Sammytech Social Studio</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0b0f19; --card: #121a2b; --border: #22304d; --text: #eef2ff; --muted: #94a3b8; --accent: #00e5ff; --ok: #10b981; --err: #ef4444; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+    h1 { margin: 0 0 8px; font-size: 1.4rem; }
+    p { color: var(--muted); margin: 0 0 16px; }
+    .field { margin-top: 14px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    textarea, input {
+      width: 100%; background: #080c14; color: #e2e8f0; border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem;
+    }
+    button {
+      margin-top: 10px; background: var(--accent); color: #050814; border: 0; border-radius: 8px;
+      padding: 9px 14px; font-weight: 700; cursor: pointer; margin-right: 8px;
+    }
+    button.secondary { background: #1e293b; color: #e2e8f0; border: 1px solid var(--border); }
+    .status { font-weight: 600; margin-bottom: 12px; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./">&larr; Sammytech Social Studio</a></p>
+    <div class="card">
+      <h1>OAuth Authorization Callback</h1>
+      <div id="status" class="status">Checking redirect parameters...</div>
+      <p id="hint">This page receives your OAuth redirect code locally in your browser without sending it anywhere.</p>
+
+      <div class="field" id="codeBlock" style="display:none;">
+        <label for="codeVal">Authorization Code</label>
+        <input id="codeVal" readonly />
+        <button id="copyCodeBtn" type="button">Copy Code</button>
+        <button id="copyUrlBtn" class="secondary" type="button">Copy Full Callback URL</button>
+      </div>
+
+      <div class="field" id="metaBlock" style="display:none;">
+        <label>Details</label>
+        <textarea id="metaVal" rows="4" readonly></textarea>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const state = params.get("state") || "";
+      const scopes = params.get("scopes") || params.get("scope") || "";
+      const err = params.get("error");
+      const errDesc = params.get("error_description") || "";
+      const statusEl = document.getElementById("status");
+      const hintEl = document.getElementById("hint");
+      const codeBlock = document.getElementById("codeBlock");
+      const codeVal = document.getElementById("codeVal");
+      const metaBlock = document.getElementById("metaBlock");
+      const metaVal = document.getElementById("metaVal");
+
+      if (err) {
+        statusEl.textContent = "Authorization returned an error: " + err;
+        statusEl.className = "status err";
+        hintEl.textContent = errDesc || "Please review the error details below and try authorizing again.";
+        metaBlock.style.display = "block";
+        metaVal.value = "error=" + err + "\nerror_description=" + errDesc + "\nstate=" + state;
+        return;
+      }
+
+      if (code) {
+        statusEl.textContent = "Authorization successful!";
+        statusEl.className = "status ok";
+        hintEl.textContent = "Copy the authorization code (or full URL) and paste it into your local Sammytech setup window.";
+        codeBlock.style.display = "block";
+        codeVal.value = code;
+        metaBlock.style.display = "block";
+        metaVal.value = "state=" + state + "\nscopes=" + scopes;
+
+        document.getElementById("copyCodeBtn").addEventListener("click", function () {
+          navigator.clipboard.writeText(code);
+          this.textContent = "Copied Code!";
+        });
+        document.getElementById("copyUrlBtn").addEventListener("click", function () {
+          navigator.clipboard.writeText(window.location.href);
+          this.textContent = "Copied Full URL!";
+        });
+      } else {
+        statusEl.textContent = "Ready to receive OAuth callback parameters.";
+        hintEl.textContent = "No authorization code was found in the URL query string.";
+      }
+    })();
+  </script>
+</body>
+</html>
