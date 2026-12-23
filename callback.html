@@ -35,10 +35,10 @@
     <div class="card">
       <h1>OAuth Authorization Callback</h1>
       <div id="status" class="status">Checking redirect parameters...</div>
-      <p id="hint">This page receives your OAuth redirect code locally in your browser without sending it anywhere.</p>
+      <p id="hint">Completing your TikTok connection with Sammytech Social Studio...</p>
 
       <div class="field" id="codeBlock" style="display:none;">
-        <label for="codeVal">Authorization Code</label>
+        <label for="codeVal">Authorization Code (manual fallback)</label>
         <input id="codeVal" readonly />
         <button id="copyCodeBtn" type="button">Copy Code</button>
         <button id="copyUrlBtn" class="secondary" type="button">Copy Full Callback URL</button>
@@ -51,7 +51,9 @@
     </div>
   </div>
   <script>
-    (function () {
+    (async function () {
+      const API_BASE = "http://127.0.0.1:8000";
+      const REDIRECT_URI = window.location.origin + window.location.pathname;
       const params = new URLSearchParams(window.location.search);
       const code = params.get("code");
       const state = params.get("state") || "";
@@ -74,26 +76,45 @@
         return;
       }
 
-      if (code) {
-        statusEl.textContent = "Authorization successful!";
-        statusEl.className = "status ok";
-        hintEl.textContent = "Copy the authorization code (or full URL) and paste it into your local Sammytech setup window.";
-        codeBlock.style.display = "block";
-        codeVal.value = code;
-        metaBlock.style.display = "block";
-        metaVal.value = "state=" + state + "\nscopes=" + scopes;
-
-        document.getElementById("copyCodeBtn").addEventListener("click", function () {
-          navigator.clipboard.writeText(code);
-          this.textContent = "Copied Code!";
-        });
-        document.getElementById("copyUrlBtn").addEventListener("click", function () {
-          navigator.clipboard.writeText(window.location.href);
-          this.textContent = "Copied Full URL!";
-        });
-      } else {
+      if (!code) {
         statusEl.textContent = "Ready to receive OAuth callback parameters.";
         hintEl.textContent = "No authorization code was found in the URL query string.";
+        return;
+      }
+
+      codeVal.value = code;
+      metaVal.value = "state=" + state + "\nscopes=" + scopes;
+
+      document.getElementById("copyCodeBtn").addEventListener("click", function () {
+        navigator.clipboard.writeText(code);
+        this.textContent = "Copied Code!";
+      });
+      document.getElementById("copyUrlBtn").addEventListener("click", function () {
+        navigator.clipboard.writeText(window.location.href);
+        this.textContent = "Copied Full URL!";
+      });
+
+      try {
+        const resp = await fetch(API_BASE + "/api/tiktok/exchange", {
+          method: "POST",
+          mode: "cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: code, redirect_uri: REDIRECT_URI })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.detail || ("HTTP " + resp.status));
+        }
+        statusEl.textContent = "TikTok account connected!";
+        statusEl.className = "status ok";
+        hintEl.textContent = "Returning you to Sammytech Social Studio...";
+        setTimeout(() => { window.location.href = "./?tiktok_connected=1"; }, 900);
+      } catch (ex) {
+        statusEl.textContent = "Authorization received — copy code below if auto-connect failed.";
+        statusEl.className = "status ok";
+        hintEl.textContent = "Auto-connect message: " + ex.message + ". You can copy the code below for manual setup.";
+        codeBlock.style.display = "block";
+        metaBlock.style.display = "block";
       }
     })();
   </script>
