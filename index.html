@@ -230,8 +230,8 @@
           <div>
             <div class="field">
               <label class="top" for="captionInput">Video Title / Caption</label>
-              <textarea id="captionInput" rows="3" maxlength="150" placeholder="Enter your TikTok caption (max 150 characters)..."></textarea>
-              <div class="hint"><span id="charCount">0</span> / 150 characters</div>
+              <textarea id="captionInput" rows="3" maxlength="2200" placeholder="Enter your TikTok caption and #hashtags (max 2200 characters)..."></textarea>
+              <div class="hint"><span id="charCount">0</span> / 2200 characters</div>
             </div>
 
             <div class="field">
@@ -418,7 +418,7 @@
           return;
         }
         els.videoPreview.src = API_BASE + "/media/" + encodeURIComponent(run.run_id) + "/reel.mp4";
-        const cap = (run.caption || run.topic_title || "").slice(0, 150);
+        const cap = (run.caption || run.topic_title || "").slice(0, 2200);
         els.captionInput.value = cap;
         els.charCount.textContent = String(cap.length);
         els.videoMeta.textContent = (run.niche ? run.niche + " · " : "") + (run.topic_title || run.run_id);
